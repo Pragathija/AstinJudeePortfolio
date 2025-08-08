@@ -1,0 +1,264 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url('BG1.jpg');
+
+  animation: gradientBG 15s ease infinite;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Gradient background animation */
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+  animation: fadeInUp 1.5s ease;
+}
+
+/* Header */
+header {
+  background: black;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #00ffff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #00ffff;
+}
+
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Hero */
+.hero {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+.highlight {
+  color: #00ffff;
+}
+
+/* Sections */
+section {
+  padding: 4rem 0;
+  animation: fadeInUp 1.5s ease;
+}
+
+.about,
+.projects,
+.contact {
+  background-color: rgba(255, 255, 255, 0.02);
+  margin: 2rem 0;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Projects */
+.projects .project-list {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  flex: 2 2 25%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px black;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+
+/* Contact */
+.contact p {
+  margin-top: 1rem;
+  color: #ddd;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: black;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: black;
+    padding: 1rem;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    border-radius: 8px;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .projects .project-list {
+    flex-direction: column;
+  }
+
+  .project-card {
+    flex: 1 1 100%;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+
+  .project-card {
+    flex-direction: column;
+    /* Stack videos vertically on mobile */
+    align-items: center;
+    /* Center align them */
+    gap: 20px;
+    /* Add spacing between them */
+  }
+
+  .project-card video {
+    width: 90%;
+    /* Make video responsive */
+    max-width: 400px;
+  }
+}
+
+.social-icons {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  background-color: black;
+  border-radius: 50%;
+  color: #00ffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.icon:hover {
+  transform: scale(1.15);
+  background-color: #00ffff;
+  color: #121212;
+}
+
+/* Optional different hover effects per platform */
+.github:hover {
+  background-color: #333;
+  color: white;
+}
+
+.linkedin:hover {
+  background-color: #0077b5;
+  color: white;
+}
+
+.facebook:hover {
+  background-color: #e4405f;
+  color: white;
+}
